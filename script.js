@@ -4,6 +4,7 @@ const openInvitation = document.querySelector('#openInvitation');
 const openingHint = document.querySelector('#openingHint');
 const backgroundMusic = document.querySelector('#backgroundMusic');
 const musicToggle = document.querySelector('#musicToggle');
+const MUSIC_START_TIME = 50;
 let openingTimers = [];
 let musicFailed = false;
 
@@ -19,13 +20,25 @@ function updateOpeningHint(message) {
   if (!musicFailed) openingHint.textContent = message;
 }
 
-function startBackgroundMusic() {
-  backgroundMusic.volume = 0.35;
+function playBackgroundMusic() {
+  if (backgroundMusic.currentTime < MUSIC_START_TIME) {
+    backgroundMusic.currentTime = MUSIC_START_TIME;
+  }
   backgroundMusic.play().catch((error) => {
     musicFailed = true;
     openingHint.textContent = 'La musique n’a pas pu démarrer.';
     console.error('Impossible de lancer la musique de fond.', error);
   });
+}
+
+function startBackgroundMusic() {
+  backgroundMusic.volume = 0.35;
+  if (backgroundMusic.readyState >= HTMLMediaElement.HAVE_METADATA) {
+    playBackgroundMusic();
+    return;
+  }
+  backgroundMusic.addEventListener('loadedmetadata', playBackgroundMusic, { once: true });
+  backgroundMusic.load();
 }
 
 function dismissOpening() {
@@ -61,6 +74,10 @@ openInvitation.addEventListener('click', () => {
 
 backgroundMusic.addEventListener('play', updateMusicToggle);
 backgroundMusic.addEventListener('pause', updateMusicToggle);
+backgroundMusic.addEventListener('ended', () => {
+  backgroundMusic.currentTime = MUSIC_START_TIME;
+  startBackgroundMusic();
+});
 musicToggle.addEventListener('click', () => {
   if (backgroundMusic.paused) {
     startBackgroundMusic();
@@ -70,7 +87,7 @@ musicToggle.addEventListener('click', () => {
 });
 
 function updateCountdown() {
-  const target = new Date('2026-12-04T19:00:00');
+  const target = new Date('2026-12-04T20:00:00');
   const remaining = target.getTime() - Date.now();
   const values = remaining <= 0
     ? { days: 0, hours: 0, minutes: 0, seconds: 0 }
