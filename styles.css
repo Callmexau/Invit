@@ -160,10 +160,8 @@ h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; }
 .invitation__message { max-width: 450px; margin: 28px auto; color: #625a50; font: 1rem/1.9 var(--serif); }
 .invitation__signature { margin-top: 31px; font: italic 2.4rem var(--serif); }
 .invitation__bottom { align-items: center; }
-.palette { display: inline-flex; align-items: center; gap: 7px; }
-.palette i { width: 13px; height: 13px; border: 1px solid #bca989; border-radius: 50%; }
-.palette__gold { background: #c9a66b; }.palette__nude { background: #d8c6b0; }.palette__black { background: #24211e; }
-.palette span { margin-left: 6px; }
+.palette { display: inline-flex; align-items: center; }
+.palette__gold { background: #c9a66b; }.palette__nude { background: #d8c6b0; }
 
 .countdown { display: flex; flex-direction: column; align-items: center; background: #dfb98f; color: var(--ink); text-align: center; }
 .countdown__grid { display: flex; align-items: flex-start; gap: clamp(12px,4vw,48px); margin: 37px 0 24px; font-variant-numeric: tabular-nums; }
