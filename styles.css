@@ -201,7 +201,7 @@ h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; }
 .portrait__caption > span i { padding: 0 9px; color: var(--gold); font-style: normal; }
 
 .footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 10px; padding: 26px 7vw 22px; border-top: 1px solid rgba(255,255,255,.09); background: var(--midnight); }
-.wordmark--footer { justify-self: start; font-size: 1.7rem; }
+.wordmark--footer { justify-self: start; color: var(--cream); font-size: 1.7rem; }
 .footer p { margin: 0; color: #b9b0a4; font: .85rem var(--serif); text-align: center; }.footer p span { color: var(--gold-light); font-style: italic; }
 .footer__top { justify-self: end; color: #b9b0a4; font-size: .68rem; }
 .footer small { grid-column: 1/-1; margin-top: 13px; color: #776f65; font-size: .53rem; letter-spacing: .17em; text-align: center; }
